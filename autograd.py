@@ -17,6 +17,8 @@ class Value:
 
 
     def __add__(self, other):
+        if not isinstance(other, Value):
+            other = Value(other)
         out = Value(other.data + self.data, (self, other))
         def _backward():
             self.grad += out.grad
@@ -24,6 +26,8 @@ class Value:
         out._backward = _backward
         return out
     def __mul__(self, other):
+        if not isinstance(other, Value):
+            other = Value(other)
         out = Value(self.data * other.data, (self, other))
         def _backward():
             self.grad += out.grad * other.data
@@ -72,5 +76,9 @@ class Value:
         self.grad = 1
         for node in reversed(topo):
             node._backward()
+    def __rmul__ (self, other):
+        return self * Value(other)
+    def __radd__ (self, other):
+        return self + Value(other)
 
 

@@ -31,7 +31,7 @@ for i in range(epochs):
         #loss += (yPred + Value(-yActual)) ** 2 #i think this needs value too
         err = yPred + Value(-yActual)
         loss += err * err
-        loss = loss * Value(1 / counter) #average loss
+    loss = loss * Value(1 / counter) #average loss
         
     for parameter in oddEven.parameters():
         parameter.grad = 0.0
