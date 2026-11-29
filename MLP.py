@@ -8,9 +8,11 @@ class MLP:
         self.layers = []
         for i in range(len(sizes) - 1):
             self.layers.append(Layer(sizes[i], sizes[i + 1]))
-    def __call__(self, x):
-        for layer in self.layers:
-            x = layer(x)
+    def __call__(self, x, finalLayer=False):
+        lastIndex = len(self.layers) - 1
+        for i in range(len(self.layers)):
+            isFinal = finalLayer and i == lastIndex
+            x = self.layers[i](x, isFinal)
         return x
 
     def parameters(self):

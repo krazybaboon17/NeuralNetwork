@@ -35,13 +35,30 @@ class Value:
         out._backward = _backward
         return out
     def activation(self):
+        """
+        #leaky relu stuff below:
+        thingy = 0.01
+        if self.data > 0:
+            out = Value(self.data, (self,))
+        else:
+            out = Value(thingy * self.data, (self,))
+        
+        def _backward():
+            if (self.data > 0):
+                self.grad += out.grad
+            else:
+                self.grad += thingy * out.grad
+        out._backward = _backward
+        return out
+        """
+        """"
         #relu stuff below: 
         out = Value(max(0, self.data), (self,))
         def _backward():
             self.grad += (out.data > 0) * out.grad
         out._backward = _backward
         return out
-    
+        """
         """
         #sigmoid stuff below: 
         out = Value(1 / (1 + np.exp(-self.data)), (self,))
@@ -49,11 +66,11 @@ class Value:
             self.grad += (out.data * (1 - out.data)) * out.grad
         out._backward = _backward
         return out
-        
         """
         
         
-        """
+        
+        
         #tanh stuff below: 
 
         out = Value(np.tanh(self.data), (self,))
@@ -61,7 +78,12 @@ class Value:
             self.grad += (1 - out.data ** 2) * out.grad
         out._backward = _backward
         return out
-        """
+    def linear(self):
+        out = Value((self.data), (self, ))
+        def _backward():
+            self.grad += out.grad
+        out._backward = _backward
+        return out
         
     def backward(self):
         topo = []

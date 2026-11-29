@@ -6,10 +6,12 @@ class Neuron:
         for i in range(inputs):
             self.w.append(Value(random.uniform(-1, 1)))
         self.b = Value(0.0)
-    def __call__(self, x):
+    def __call__(self, x, finalLayer = False):
         out = self.b
         for wi, xi in zip(self.w, x):
-            out += wi * xi          # + self.b
+            out += wi * xi     
+        if finalLayer:
+            return out.linear()     # + self.b
         return out.activation()     #tanh()
     def parameters(self):
         return self.w + [self.b]    #list(self.b)
