@@ -49,4 +49,19 @@ for i in range(epochs):
     if i % 1 == 0:
         print(f"Epochs: {i} Loss: {loss.data}")
 
+while True: #didnt pinta say never to do while true
+    try:
+        image_num = int(input("put img 1-10000: "))
+    except ValueError:
+        print("whole num only")
+        continue
+    if 1 <= image_num <= len(testData):
+        break
+    print("put img 1-10000: ")
 
+img_index = image_num - 1
+scores = dd([Value(pixel) for pixel in testData[img_index]])
+
+for digit, score in enumerate(scores):
+    print(f"digit {digit}: {score.data:.4f}")
+print(f"actually digit: {yTest[img_index]}")
