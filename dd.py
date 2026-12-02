@@ -1,6 +1,7 @@
 from MLP import MLP
 from autograd import Value
 from keras.datasets import mnist
+import gc
 """
 
 @authors: Ling Long and wingstop ceo
@@ -61,6 +62,7 @@ for i in range(epochs):
         parameter.data -= learningRate * parameter.grad
     if i % 1 == 0:
         print(f"Epochs: {i} Loss: {loss.data}")
+    gc.collect()
 
 while True: #didnt pinta say never to do while true
     try:
