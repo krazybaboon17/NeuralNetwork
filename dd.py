@@ -23,8 +23,8 @@ for num in yTrain:
 #Done finally (never touch the above code again. It works dont mess with it)
 dd = MLP(784, [16, 10])
 
-data = data[:100]
-answers = answers[:100]
+data = data[:1000]
+answers = answers[:1000]
 
 
 epochs = 100
