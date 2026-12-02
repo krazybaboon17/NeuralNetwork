@@ -26,7 +26,7 @@ data = data[:100]
 answers = answers[:100]
 
 
-epochs = 10
+epochs = 100
 learningRate = 2
 f = open(f"ddParams.txt", "r")
 for parameter in dd.parameters():

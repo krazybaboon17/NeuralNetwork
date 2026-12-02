@@ -36,6 +36,29 @@ class Value:
             other.grad += out.grad * self.data
         out._backward = _backward
         return out
+    @staticmethod
+    def weighted_sum(weights, inputs, bias):
+        pairs = [] ##
+        data = bias.data
+        son = [bias]
+        for weight, x in zip(weights, inputs):
+            if not isinstance(x, Value):
+                x = Value(x)
+            pair = (weight, x) # input <-> weight
+            pairs.append(pair)
+            son.extend(pair) #merge
+            data = weight.data * x.data + data
+        out = Value(data, son) #only 1 value and reference
+
+        def _backward():
+            bias.grad += out.grad
+            for weight, x in pairs:
+                weight.grad += x.data * out.grad
+                x.grad += weight.data * out.grad
+
+        out._backward = _backward
+        return out
+
     def activation(self):
         """
         #leaky relu stuff below:
