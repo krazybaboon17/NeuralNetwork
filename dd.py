@@ -26,19 +26,32 @@ data = data[:100]
 answers = answers[:100]
 
 
-epochs = 100
-learningRate = 0.3
+epochs = 10
+learningRate = 2
+f = open(f"ddParams.txt", "r")
+for parameter in dd.parameters():
+    line = f.readline()
+    if (line != ""):
+        parameter.data = float(line)
+    else:
+        break
 for i in range(epochs):
+    if i == epochs - 1:
+        f = open(f"ddParams.txt", "w")
+        for parameter in dd.parameters():
+            f.write(f"{parameter.data}\n")
+        f.close()
     predY = []
     for x in data:
         predY.append(dd([Value(j) for j in x]))
     loss = Value(0.0)
     counter = 0
     for yActualRow, yPredRow in zip(answers, predY):
+        
         for yActual, yPred in zip(yActualRow, yPredRow):
             counter += 1
             err = yPred + Value(-yActual)
-            loss = loss + err * err
+            loss +=err * err
     if counter > 0:
         loss = loss * (1 / counter)
     for parameter in dd.parameters():
