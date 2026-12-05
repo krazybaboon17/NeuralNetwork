@@ -1,6 +1,6 @@
 import numpy as np
 import sys
-sys.setrecursionlimit(20000)
+sys.setrecursionlimit(2147483647)
 
 """
 
@@ -84,18 +84,18 @@ class Value:
         out._backward = _backward
         return out
         """
-        
+        """
         #sigmoid stuff below: 
         out = Value(1 / (1 + np.exp(-self.data)), (self,))
         def _backward():
             self.grad += (out.data * (1 - out.data)) * out.grad
         out._backward = _backward
         return out
-        
-        
-        
-        
         """
+        
+        
+        
+        
         #tanh stuff below: 
 
         out = Value(np.tanh(self.data), (self,))
@@ -103,7 +103,7 @@ class Value:
             self.grad += (1 - out.data ** 2) * out.grad
         out._backward = _backward
         return out
-        """
+        
     def linear(self):
         out = Value((self.data), (self, ))
         def _backward():

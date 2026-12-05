@@ -23,8 +23,8 @@ for num in yTrain:
 #Done finally (never touch the above code again. It works dont mess with it)
 dd = MLP(784, [16, 10])
 
-data = data[:1000]
-answers = answers[:1000]
+data = data[1000:10000]
+answers = answers[1000:10000]
 
 
 epochs = 100
@@ -36,33 +36,35 @@ for parameter in dd.parameters():
         parameter.data = float(line)
     else:
         break
-for i in range(epochs):
-    if i == epochs - 1:
-        f = open(f"ddParams.txt", "w")
+train = True
+if train:
+    for i in range(epochs):
+        if i == epochs - 1:
+            f = open(f"ddParams.txt", "w")
+            for parameter in dd.parameters():
+                f.write(f"{parameter.data}\n")
+            f.close()
+        predY = []
+        for x in data:
+            predY.append(dd([Value(j) for j in x]))
+        loss = Value(0.0)
+        counter = 0
+        for yActualRow, yPredRow in zip(answers, predY):
+            
+            for yActual, yPred in zip(yActualRow, yPredRow):
+                counter += 1
+                err = yPred + Value(-yActual)
+                loss +=err * err
+        if counter > 0:
+            loss = loss * (1 / counter)
         for parameter in dd.parameters():
-            f.write(f"{parameter.data}\n")
-        f.close()
-    predY = []
-    for x in data:
-        predY.append(dd([Value(j) for j in x]))
-    loss = Value(0.0)
-    counter = 0
-    for yActualRow, yPredRow in zip(answers, predY):
-        
-        for yActual, yPred in zip(yActualRow, yPredRow):
-            counter += 1
-            err = yPred + Value(-yActual)
-            loss +=err * err
-    if counter > 0:
-        loss = loss * (1 / counter)
-    for parameter in dd.parameters():
-        parameter.grad = 0.0
-    loss.backward()
-    for parameter in dd.parameters():
-        parameter.data -= learningRate * parameter.grad
-    if i % 1 == 0:
-        print(f"Epochs: {i} Loss: {loss.data}")
-    gc.collect()
+            parameter.grad = 0.0
+        loss.backward()
+        for parameter in dd.parameters():
+            parameter.data -= learningRate * parameter.grad
+        if i % 1 == 0:
+            print(f"Epochs: {i} Loss: {loss.data}")
+        gc.collect()
 
 while True: #didnt pinta say never to do while true
     try:
@@ -80,3 +82,28 @@ scores = dd([Value(pixel) for pixel in testData[img_index]])
 for digit, score in enumerate(scores):
     print(f"digit {digit}: {score.data:.4f}")
 print(f"actually digit: {yTest[img_index]}")
+flag = False
+correct = 0
+if flag:
+    for i in range(len(xTest)):
+        
+        scores = dd([Value(pixel) for pixel in xTest[i]])
+        listThing = []
+        for j in range(len(scores)):
+            thing = float(scores[j].data[j])
+            listThing.append(thing)
+        maximum = 0
+        listIndex = 0
+        for i in range(len(listThing)):
+            if listThing[i] > maximum:
+                maximum = listThing[i]
+                listIndex = i
+
+        if listIndex == yTest[i]:
+            correct += 1
+            print("correct")
+        else:
+            print("wrong")
+    print(correct/len(xTrain))
+
+
