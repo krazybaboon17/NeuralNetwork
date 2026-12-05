@@ -3,12 +3,12 @@ from autograd import Value
 from keras.datasets import mnist
 import gc
 """
-
 @authors: Ling Long and wingstop ceo
 
 @description: first nn that we make with micrograd that we dont know the rule
 
 """
+print("starting")
 #data collection
 (xTrain, yTrain), (xTest, yTest) = mnist.load_data()
 
@@ -23,14 +23,15 @@ for num in yTrain:
 #Done finally (never touch the above code again. It works dont mess with it)
 dd = MLP(784, [16, 10])
 
-data = data[1000:10000]
-answers = answers[1000:10000]
+data = data[1000:2000]
+answers = answers[1000:2000]
 
 
-epochs = 100
-learningRate = 2
+epochs = 10
+learningRate = 10
 f = open(f"ddParams.txt", "r")
 for parameter in dd.parameters():
+    
     line = f.readline()
     if (line != ""):
         parameter.data = float(line)
@@ -38,7 +39,9 @@ for parameter in dd.parameters():
         break
 train = True
 if train:
+    print('entered')
     for i in range(epochs):
+        
         if i == epochs - 1:
             f = open(f"ddParams.txt", "w")
             for parameter in dd.parameters():
@@ -46,12 +49,14 @@ if train:
             f.close()
         predY = []
         for x in data:
+            
             predY.append(dd([Value(j) for j in x]))
         loss = Value(0.0)
         counter = 0
         for yActualRow, yPredRow in zip(answers, predY):
             
             for yActual, yPred in zip(yActualRow, yPredRow):
+                
                 counter += 1
                 err = yPred + Value(-yActual)
                 loss +=err * err
@@ -104,6 +109,6 @@ if flag:
             print("correct")
         else:
             print("wrong")
-    print(correct/len(xTrain))
+    print(correct/len(xTest))
 
 
