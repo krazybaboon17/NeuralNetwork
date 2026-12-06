@@ -104,6 +104,7 @@ class Value:
         out._backward = _backward
         return out
         
+        
     def linear(self):
         out = Value((self.data), (self, ))
         def _backward():

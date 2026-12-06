@@ -17,18 +17,18 @@ testData = (xTest.reshape(-1, 784)/255.0).tolist()
 
 answers = []
 for num in yTrain:
-    row = [0] * 10
+    row = [-1] * 10
     row[num] = 1
     answers.append(row)
 #Done finally (never touch the above code again. It works dont mess with it)
 dd = MLP(784, [16, 10])
 
-data = data[1000:2000]
-answers = answers[1000:2000]
+data = data[100:1000]
+answers = answers[100:1000]
 
 
-epochs = 10
-learningRate = 10
+epochs = 100
+learningRate = 1
 f = open(f"ddParams.txt", "r")
 for parameter in dd.parameters():
     
@@ -37,7 +37,7 @@ for parameter in dd.parameters():
         parameter.data = float(line)
     else:
         break
-train = True
+train = False
 if train:
     print('entered')
     for i in range(epochs):
@@ -50,7 +50,7 @@ if train:
         predY = []
         for x in data:
             
-            predY.append(dd([Value(j) for j in x]))
+            predY.append(dd([Value(j) for j in x], finalLayer = True))
         loss = Value(0.0)
         counter = 0
         for yActualRow, yPredRow in zip(answers, predY):
@@ -82,27 +82,27 @@ while True: #didnt pinta say never to do while true
     print("put img 1-10000: ")
 
 img_index = image_num - 1
-scores = dd([Value(pixel) for pixel in testData[img_index]])
+scores = dd([Value(pixel) for pixel in testData[img_index]], finalLayer = True)
 
 for digit, score in enumerate(scores):
     print(f"digit {digit}: {score.data:.4f}")
 print(f"actually digit: {yTest[img_index]}")
-flag = False
+flag = True
 correct = 0
 if flag:
-    for i in range(len(xTest)):
+    for i in range(len(testData)):
         
-        scores = dd([Value(pixel) for pixel in xTest[i]])
+        scores = dd([Value(pixel) for pixel in testData[i]], finalLayer = True)
         listThing = []
         for j in range(len(scores)):
-            thing = float(scores[j].data[j])
+            thing = float(scores[j].data)
             listThing.append(thing)
-        maximum = 0
+        maximum = listThing[0]
         listIndex = 0
-        for i in range(len(listThing)):
-            if listThing[i] > maximum:
-                maximum = listThing[i]
-                listIndex = i
+        for k in range(len(listThing)):
+            if listThing[k] > maximum:
+                maximum = listThing[k]
+                listIndex = k
 
         if listIndex == yTest[i]:
             correct += 1
