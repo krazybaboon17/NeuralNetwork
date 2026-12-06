@@ -23,12 +23,12 @@ for num in yTrain:
 #Done finally (never touch the above code again. It works dont mess with it)
 dd = MLP(784, [16, 10])
 
-data = data[100:1000]
-answers = answers[100:1000]
+data = data[100:2000]
+answers = answers[100:2000]
 
 
 epochs = 100
-learningRate = 1
+learningRate = 0.1
 f = open(f"ddParams.txt", "r")
 for parameter in dd.parameters():
     
@@ -37,9 +37,11 @@ for parameter in dd.parameters():
         parameter.data = float(line)
     else:
         break
-train = False
+train = True
 if train:
     print('entered')
+    v = [0.0] * len(dd.parameters())
+    
     for i in range(epochs):
         
         if i == epochs - 1:
@@ -65,8 +67,9 @@ if train:
         for parameter in dd.parameters():
             parameter.grad = 0.0
         loss.backward()
-        for parameter in dd.parameters():
-            parameter.data -= learningRate * parameter.grad
+        for j, parameter in enumerate(dd.parameters()):
+            v[j] = 0.9 * v[j] + parameter.grad
+            parameter.data -= learningRate * v[j]
         if i % 1 == 0:
             print(f"Epochs: {i} Loss: {loss.data}")
         gc.collect()
