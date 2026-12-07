@@ -23,12 +23,12 @@ for num in yTrain:
 #Done finally (never touch the above code again. It works dont mess with it)
 dd = MLP(784, [16, 10])
 
-data = data[100:2000]
-answers = answers[100:2000]
+data = data[5000:7000]
+answers = answers[5000:7000]
 
 
 epochs = 100
-learningRate = 0.1
+learningRate = 0.25
 f = open(f"ddParams.txt", "r")
 for parameter in dd.parameters():
     
@@ -67,6 +67,8 @@ if train:
         for parameter in dd.parameters():
             parameter.grad = 0.0
         loss.backward()
+        #sgd with momentum which basically means we add a % of the previous velocity so that we can make the balls (ayo) go faster in local minima and stuff
+        #maybe we should find a way to do candidates test in 784 dimensions, that would lowk be a breakthrough
         for j, parameter in enumerate(dd.parameters()):
             v[j] = 0.9 * v[j] + parameter.grad
             parameter.data -= learningRate * v[j]
